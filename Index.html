@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dulce Antojo — Tienda de Postres</title>
+  <meta name="description" content="Dulce Antojo - Postres y fresas con crema. Catálogo, carrito, pedidos por WhatsApp y pago (demo).">
+  <meta name="theme-color" content="#f9eef0">
+
+  <style>
+    /* ====== Reset & variables ====== */
+    :root{
+      --accent:#d84f74;
+      --muted:#6b6b6b;
+      --bg:#fff8f9;
+      --card:#ffffff;
+      --maxw:1100px;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);color:#222;line-height:1.4;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:var(--maxw);margin:18px auto;padding:0 16px}
+
+    /* ====== Header ====== */
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(90deg,#fff, rgba(255,255,255,0.9));position:sticky;top:0;z-index:40;backdrop-filter: blur(6px);}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:60px;height:60px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#f8b0c6);color:#fff;font-weight:700}
+    header nav{display:flex;gap:12px;align-items:center}
+    header nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    header nav a.cta{background:var(--accent);color:#fff}
+    header nav a:hover{opacity:.9;transform:translateY(-1px)}
+
+    /* ====== Hero ====== */
+    .hero{display:grid;grid-template-columns:1fr;gap:12px;align-items:center;padding:36px 0}
+    .hero-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .hero .text h1{margin:0;font-size:28px;color:#2b2b2b}
+    .hero .text p{margin:6px 0;color:var(--muted)}
+    .hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid #eee}
+    .btn.small{padding:6px 10px;font-size:.95rem}
+
+    /* ====== Grid catalog ====== */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 28px rgba(12,10,10,0.04);overflow:hidden;display:flex;flex-direction:column}
+    .media{height:170px;background:#f6f0f2;display:flex;align-items:center;justify-content:center}
+    .media img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-body{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+    .price{color:var(--accent);font-weight:700}
+    .controls{margin-top:auto;display:flex;gap:8px;align-items:center}
+
+    /* ====== Cart (fixed on mobile bottom) ====== */
+    .cart{position:fixed;right:18px;bottom:18px;width:360px;max-width:94%;background:var(--card);border-radius:12px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,0.12);z-index:60}
+    .cart h3{margin:0 0 8px 0;display:flex;justify-content:space-between;align-items:center}
+    .cart-list{max-height:240px;overflow:auto;margin-bottom:8px}
+    .cart .small{font-size:.9rem;color:var(--muted)}
+
+    /* ====== Sections ====== */
+    section{margin-top:18px}
+    .about, .contact{background:#fff;border-radius:12px;padding:14px}
+
+    /* ====== Footer ====== */
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:.95rem}
+
+    /* ====== Responsive ====== */
+    @media(min-width:900px){ .hero{grid-template-columns:1fr} .hero .text h1{font-size:34px} }
+    @media(max-width:640px){ header{padding:10px} .logo{width:48px;height:48px} .cart{right:12px;bottom:12px;width:94%} }
+    /* Accessibility focus */
+    a:focus, button:focus {outline:3px solid rgba(216,79,116,0.18); outline-offset:2px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand container" style="justify-content:space-between;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo" aria-hidden="true">
+          <img src="logo/Logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div>
+          <div style="font-weight:700">Dulce Antojo</div>
+          <div style="font-size:.9rem;color:var(--muted)">Postres artesanales — Jamundí</div>
+        </div>
+      </div>
+
+      <nav aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#about">Nosotros</a>
+        <a href="#contact">Contacto</a>
+        <a href="https://www.instagram.com/dulceantojopostresymas_?igsh=cThoam96MG1qbmRy" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+        <a id="btn-open-account" class="cta btn small" href="#account">Mi cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="text">
+          <h1>Endulza tus momentos — Dulce Antojo</h1>
+          <p>Postres artesanales y fresas con crema. Pide por WhatsApp o agrega al carrito y paga fácil.</p>
+          <div class="actions">
+            <button class="btn" onclick="scrollToSection('catalogo')">Ver catálogo</button>
+            <a class="btn ghost" href="https://wa.me/573245471662?text=Hola%20Dulce%20Antojo!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </div>
+        <div style="min-width:260px;max-width:420px;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.06)">
+          <img src="Logo/Logo.jpg" alt="Portada postres" style="width:100%;height:220px;object-fit:cover" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGO (RF-001) -->
+    <section id="catalogo">
+      <h2>Catálogo de productos</h2>
+      <p style="color:var(--muted);margin-top:6px">Fresas con crema y más postres — fotos, precios y descripciones.</p>
+
+      <div id="products" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <h2>Sobre Nosotros</h2>
+      <p>En <strong>Dulce Antojo</strong> hacemos postres frescos y artesanales con ingredientes de calidad. Pedidos para domicilios y eventos. Atención por WhatsApp.</p>
+    </section>
+
+    <!-- CONTACTO (RF-003 + RF-004) -->
+    <section id="contact" class="contact">
+      <h2>Contacto / Personalización</h2>
+      <form id="contactForm">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="cname" name="name" placeholder="Nombre" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+          <input id="cphone" name="phone" placeholder="Teléfono (opcional)" style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+        </div>
+        <input id="cemail" type="email" name="email" placeholder="Correo (opcional)" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #eee">
+        <textarea id="cmessage" placeholder="Tu mensaje / personalización (fecha, alérgenos...)" rows="4" style="width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid #eee"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" type="submit">Enviar mensaje</button>
+          <a id="wa-contact" class="btn ghost" href="#" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- ACCOUNT & ORDERS (RF-005) -->
+    <section id="account" class="about" style="margin-top:18px">
+      <h2>Mi cuenta (opcional)</h2>
+      <p style="color:var(--muted)">Regístrate para guardar tu historial de pedidos en este dispositivo (demo).</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <form id="authForm" style="min-width:260px;max-width:520px;background:#fff;padding:12px;border-radius:10px">
+          <input id="authEmail" type="email" placeholder="Correo (usar como usuario)" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:8px">
+          <input id="authPw" type="password" placeholder="Contraseña" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-bottom:8px">
+          <div style="display:flex;gap:8px">
+            <button class="btn" type="submit">Registrar / Iniciar sesión</button>
+            <button id="logoutBtn" class="btn ghost" type="button">Cerrar sesión</button>
+          </div>
+          <div id="authInfo" style="margin-top:8px;color:var(--muted)"></div>
+        </form>
+
+        <div style="flex:1;min-width:240px;max-width:420px;background:#fff;padding:12px;border-radius:10px">
+          <h3>Historial de pedidos</h3>
+          <div id="ordersList" style="max-height:260px;overflow:auto"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CARRITO (RF-002) -->
+  <aside class="cart" id="cart" aria-live="polite" role="region" aria-label="Carrito de compras">
+    <h3>Carrito <small id="cartCount" class="small">(0)</small></h3>
+    <div class="cart-list" id="cartList"><div class="small">Tu carrito está vacío</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <div class="small">Total: <strong id="cartTotal">$0</strong></div>
+      <div style="display:flex;gap:8px">
+        <button id="btnCheckout" class="btn small">Pagar</button>
+        <button id="btnEmptyCart" class="btn ghost small">Vaciar</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="color:var(--muted)">© <span id="year"></span> Dulce Antojo — Todos los derechos reservados</div>
+      <div>
+        <a href="https://wa.me/573156905296" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a href="https://www.instagram.com/dulceantojopostresymas_?igsh=cThoam96MG1qbmRy" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal (pago/confirmación) -->
+  <div id="modal" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;z-index:120">
+    <div id="modalCard" style="background:#fff;border-radius:12px;padding:18px;max-width:520px;width:94%;box-shadow:0 18px 48px rgba(0,0,0,0.3)"></div>
+  </div>
+
+<script>
+/* ======================================================
+   Data inicial de productos (RF-001). Reemplaza src por tus imágenes.
+   ====================================================== */
+const PRODUCTS = [
+  {id:1, name:'Fresas con Crema - Porción', price:8000, desc:'Fresas frescas con crema batida y toque de azúcar.', img:'Productos/Fresas con crema.jpeg'},
+  {id:2, name:'Postre Maracuyá - Porción', price:8000, desc:'Postre tropical con crema y pulpa de maracuyá.', img:'Productos/Postre de maracuya.jpeg'},
+  {id:3, name:'Postre Limón - Porción', price:8000, desc:'Cremosidad y acidez balanceada con ralladura de limón.', img:'Productos/Postre de limon.jpeg'},
+  {id:4, name:'Postre Mora - Porción', price:8000, desc:'Suave, cremoso y con el toque dulce y ácido de la mora fresca.', img:'Productos/Postre de mora.jpeg'},
+  {id:5, name:'Postre Milo - Porción', price:8000, desc:'Cremoso, con el inconfundible sabor del Milo y una capa de galleta crocante.', img:'Productos/Postre de milo.jpeg'},
+];
+
+/* ====== Estado (localStorage demo) ====== */
+let CART = JSON.parse(localStorage.getItem('da_cart') || '[]');
+let USER = JSON.parse(localStorage.getItem('da_user') || 'null');
+let ORDERS = JSON.parse(localStorage.getItem('da_orders') || '[]');
+
+/* ====== Helpers ====== */
+const $ = id => document.getElementById(id);
+const format = n => Number(n).toLocaleString('es-CO');
+
+/* ====== Render productos ====== */
+function renderProducts(){
+  const container = $('products');
+  container.innerHTML = '';
+  for(const p of PRODUCTS){
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="media">${imgMarkup(p.img)}</div>
+      <div class="card-body">
+        <div><strong>${escapeHTML(p.name)}</strong></div>
+        <div style="color:var(--muted);font-size:.95rem">${escapeHTML(p.desc)}</div>
+        <div class="price">$${format(p.price)}</div>
+        <div class="controls">
+          <button class="btn small" data-id="${p.id}">Añadir</button>
+          <a class="btn ghost small" href="https://wa.me/573156905296?text=${encodeURIComponent('Hola! Quiero pedir: '+p.name)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  }
+  // listeners
+  container.querySelectorAll('button[data-id]').forEach(b => b.addEventListener('click', ()=> addToCart(Number(b.dataset.id))));
+}
+
+/* Image markup with lazy loading and graceful fallback */
+function imgMarkup(src){
+  if(!src) return `<svg width="100%" height="100%" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Imagen de producto"><rect width="100%" height="100%" fill="#f3e8ea"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#b77">Imagen</text></svg>`;
+  return `<img src="${src}" alt="" loading="lazy">`;
+}
+
+function escapeHTML(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ====== Carrito (RF-002) ====== */
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const existing = CART.find(i=>i.id === id);
+  if(existing) existing.qty++;
+  else CART.push({id:p.id,name:p.name,price:p.price,qty:1});
+  saveCart(); renderCart();
+}
+function saveCart(){ localStorage.setItem('da_cart', JSON.stringify(CART)); }
+function renderCart(){
+  const list = $('cartList'); list.innerHTML = '';
+  if(CART.length===0){ list.innerHTML = '<div class="small">Tu carrito está vacío</div>'; $('cartCount').innerText='(0)'; $('cartTotal').innerText=`$0`; return; }
+  let total = 0, items = 0;
+  for(const it of CART){
+    total += it.price * it.qty; items += it.qty;
+    const row = document.createElement('div');
+    row.style.display='flex'; row.style.justifyContent='space-between'; row.style.alignItems='center'; row.style.padding='8px 0';
+    row.innerHTML = `<div><strong>${escapeHTML(it.name)}</strong><div class="small">${it.qty} x $${format(it.price)}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div>$${format(it.price*it.qty)}</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn ghost small" data-action="minus" data-id="${it.id}">-</button>
+          <button class="btn ghost small" data-action="plus" data-id="${it.id}">+</button>
+          <button class="btn ghost small" data-action="remove" data-id="${it.id}">Eliminar</button>
+        </div>
+      </div>`;
+    list.appendChild(row);
+  }
+  $('cartCount').innerText=`(${items})`;
+  $('cartTotal').innerText=`$${format(total)}`;
+
+  // attach listeners
+  list.querySelectorAll('button[data-action]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const action = b.dataset.action, id = Number(b.dataset.id);
+      const idx = CART.findIndex(c=>c.id===id); if(idx===-1) return;
+      if(action==='plus') CART[idx].qty++;
+      if(action==='minus'){ CART[idx].qty--; if(CART[idx].qty<=0) CART.splice(idx,1); }
+      if(action==='remove') CART.splice(idx,1);
+      saveCart(); renderCart();
+    });
+  });
+}
+
+/* Vaciar carrito */
+$('btnEmptyCart').addEventListener('click', ()=>{ CART=[]; saveCart(); renderCart(); });
+
+/* Checkout / Pasarela simulada (RF-006) */
+$('btnCheckout').addEventListener('click', ()=> {
+  if(CART.length===0){ alert('El carrito está vacío.'); return; }
+  showPaymentModal();
+});
+
+/* Show modal helper */
+function showModal(html){ $('modalCard').innerHTML = html; $('modal').style.display='flex'; }
+function closeModal(){ $('modal').style.display='none'; $('modalCard').innerHTML=''; }
+
+/* Payment modal content */
+function showPaymentModal(){
+  const total = CART.reduce((s,i)=>s+i.price*i.qty,0);
+  const html = `
+    <h3>Pagar — Total: $${format(total)}</h3>
+    <p class="small">Elige un método de pago (Demo). Para integrar pagos reales se necesita backend y proveedor (Nequi/TPV/Bancolombia/Stripe).</p>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button id="pay-nequi" class="btn small">Nequi (Instrucciones)</button>
+      <button id="pay-bank" class="btn ghost small">Transferencia Bancaria</button>
+      <button id="pay-card" class="btn ghost small">Pagar con tarjeta</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+      <button id="closeModalBtn" class="btn ghost small">Cerrar</button>
+    </div>
+  `;
+  showModal(html);
+  $('closeModalBtn').addEventListener('click', closeModal);
+  $('pay-nequi').addEventListener('click', ()=> simulateNequiPayment(total));
+  $('pay-bank').addEventListener('click', ()=> simulateBankTransfer(total));
+  $('pay-card').addEventListener('click', ()=> showCardForm(total));
+}
+
+/* Simulated payment flows */
+function simulateNequiPayment(total){
+  // Instructions typical for store: enviar referencia y número
+  const instr = `<h3>Nequi — Instrucciones</h3>
+    <p class="small">Envía $${format(total)} a Nequi al número <strong>+57 3245471662</strong> y envíanos la referencia por WhatsApp.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button id="confirmNequi" class="btn">Confirmar pedido</button><button id="cancelNequi" class="btn ghost">Cancelar</button></div>`;
+  $('modalCard').innerHTML = instr;
+  $('confirmNequi').addEventListener('click', ()=> finalizeOrder('Nequi (instrucciones)', total));
+  $('cancelNequi').addEventListener('click', closeModal);
+}
+
+function simulateBankTransfer(total){
+  const instr = `<h3>Transferencia — Instrucciones</h3>
+    <p class="small">Transfiere $${format(total)} a Nombre: Dulce Antojo - Banco: Bancolombia - Cuenta: 3245471662. Envía comprobante por WhatsApp.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button id="confirmBank" class="btn">Confirmar pedido</button><button id="cancelBank" class="btn ghost">Cancelar</button></div>`;
+  $('modalCard').innerHTML = instr;
+  $('confirmBank').addEventListener('click', ()=> finalizeOrder('Transferencia Bancaria', total));
+  $('cancelBank').addEventListener('click', closeModal);
+}
+
+function showCardForm(total){
+  const form = `<h3>Pagar con Tarjeta (Simulado)</h3>
+    <form id="cardForm" style="display:grid;gap:8px">
+      <input id="cardName" placeholder="Nombre en tarjeta" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+      <input id="cardNumber" placeholder="Número de tarjeta (16 dígitos)" maxlength="19" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+      <div style="display:flex;gap:8px">
+        <input id="cardExp" placeholder="MM/AA" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+        <input id="cardCvv" placeholder="CVV" maxlength="4" required style="width:100px;padding:10px;border-radius:8px;border:1px solid #eee">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="submit" class="btn">Pagar $${format(total)}</button>
+        <button type="button" id="cancelCard" class="btn ghost">Cancelar</button>
+      </div>
+    </form>`;
+  $('modalCard').innerHTML = form;
+  $('cancelCard').addEventListener('click', closeModal);
+  $('cardForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    // Basic validation (for demo only)
+    const name = $('cardName').value.trim();
+    const num = $('cardNumber').value.replace(/\s/g,'');
+    const cvv = $('cardCvv').value.trim();
+    if(num.length < 12){ alert('Número de tarjeta inválido (demo).'); return; }
+    finalizeOrder('Pago con tarjeta (simulado)', CART.reduce((s,i)=>s+i.price*i.qty,0), {cardName:name, cardLast4:num.slice(-4)});
+  });
+}
+
+/* Finalizar pedido: guarda orden en localStorage y limpia carrito */
+function finalizeOrder(method, total, meta){
+  const order = {id:Date.now(), user: USER?USER.email:null, items: JSON.parse(JSON.stringify(CART)), total, method, meta, at:new Date().toISOString()};
+  ORDERS.push(order); localStorage.setItem('da_orders', JSON.stringify(ORDERS));
+  CART=[]; saveCart(); renderCart(); renderOrders();
+  closeModal();
+  // Abrir WhatsApp con mensaje de confirmación y resumen
+  let mensaje = `Hola Dulce Antojo!%0AQuiero confirmar mi pedido:%0A`;
+  order.items.forEach(i=> mensaje += `- ${i.qty} x ${encodeURIComponent(i.name)} ($${i.price})%0A`);
+  mensaje += `%0ATotal: $${total}%0AMétodo: ${encodeURIComponent(method)}%0A`;
+  window.open(`https://wa.me/573245471662?text=${mensaje}`, '_blank', 'noopener');
+  alert('Pedido confirmado y guardado en historial (demo). Abriendo WhatsApp para completar comunicación.');
+}
+
+/* ====== Contact form (RF-003 + RF-004) ====== */
+$('contactForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name = $('cname').value.trim(), phone = $('cphone').value.trim(), email = $('cemail').value.trim(), msg = $('cmessage').value.trim();
+  const messages = JSON.parse(localStorage.getItem('da_messages')||'[]');
+  messages.push({name,phone,email,msg,at:new Date().toISOString()});
+  localStorage.setItem('da_messages', JSON.stringify(messages));
+  alert('Mensaje guardado. También puedes contactarnos por WhatsApp.');
+  // prepare whatsapp link
+  const wa = $('wa-contact');
+  const text = `Hola Dulce Antojo!%0AMensaje de: ${encodeURIComponent(name||phone||email)}%0A${encodeURIComponent(msg)}`;
+  wa.href = `https://wa.me/573245471662?text=${text}`;
+});
+
+/* ====== Auth (RF-005 demo) ====== */
+$('authForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const email = $('authEmail').value.trim(), pw = $('authPw').value;
+  USER = {email, pw}; localStorage.setItem('da_user', JSON.stringify(USER));
+  $('authInfo').innerText = `Conectado como ${USER.email}`;
+  renderOrders();
+});
+$('logoutBtn').addEventListener('click', ()=>{ USER=null; localStorage.removeItem('da_user'); $('authInfo').innerText='Sesión cerrada'; renderOrders(); });
+
+function renderAuth(){
+  if(USER) $('authInfo').innerText = `Conectado como ${USER.email}`; else $('authInfo').innerText = 'No estás conectado';
+}
+
+/* ====== Orders view ====== */
+function renderOrders(){
+  const el = $('ordersList'); el.innerHTML = '';
+  const userOrders = USER ? ORDERS.filter(o=>o.user === USER.email) : ORDERS;
+  if(userOrders.length === 0) { el.innerHTML = '<div class="small">Sin pedidos</div>'; return; }
+  for(const o of userOrders.slice().reverse()){
+    const d = new Date(o.at);
+    const item = document.createElement('div');
+    item.style.borderBottom='1px solid #f3e3e6'; item.style.padding='8px 0';
+    item.innerHTML = `<strong>Pedido #${o.id}</strong><div class="small">${d.toLocaleString()}</div>
+      <div class="small">Total: $${format(o.total)} - ${escapeHTML(o.method)}</div>
+      <details><summary class="small">Ver items</summary><ul>${o.items.map(i=>`<li>${i.qty} x ${escapeHTML(i.name)} - $${format(i.price)}</li>`).join('')}</ul></details>`;
+    el.appendChild(item);
+  }
+}
+
+/* ====== Utilities & init ====== */
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function init(){
+  // render
+  document.getElementById('year').innerText = new Date().getFullYear();
+  renderProducts(); renderCart(); renderAuth(); renderOrders();
+
+  // populate wa contact link default
+  $('wa-contact').href = 'https://wa.me/573245471662';
+
+  // close modal on background click
+  document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id === 'modal') closeModal(); });
+}
+init();
+
+/* ====== Service Worker suggestion (RNF-006 / RNF-002) ======
+  In production register a real service worker / caching strategy:
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js').catch(()=>{}); }
+  Provide a proper sw.js to implement caching and offline behavior.
+*/
+
+/* ====== Security & production notes (RNF-003) ======
+  - This demo stores data in localStorage only. For real usage:
+    * Use HTTPS (SSL) for hosting.
+    * Implement server-side API for orders/users.
+    * Hash & salt passwords; do NOT store passwords in plain text.
+    * Use a payment provider (Nequi/PayU/Stripe/Bancolombia) with server-side integration and tokens.
+    * Sanitize & validate data on server.
+*/
+
+/* ====== Performance tips (RNF-002) ======
+  - Optimize product images (WebP/avif) and serve scaled sizes.
+  - Use lazy loading (done) and a CDN for assets.
+  - Add a small service worker to cache shell and images for faster loads.
+*/
+
+/* ====== Escalabilidad & maintenance (RNF-004, RNF-007) ======
+  - Move PRODUCTS -> API / database (e.g., Firebase, Postgres).
+  - Separate JS into modules; add build pipeline (Vite/webpack).
+  - Use component framework (React/Vue) if site grows.
+*/
+</script>
+</body>
+</html>
